@@ -1,0 +1,26 @@
+diff --git a/node_modules/belle/lib/utils/inject-style.js b/node_modules/belle/lib/utils/inject-style.js
+index 78cfd4d..3e39ba3 100644
+--- a/node_modules/belle/lib/utils/inject-style.js
++++ b/node_modules/belle/lib/utils/inject-style.js
+@@ -15,7 +15,20 @@ exports.default = function (styleId, style, pseudoClass, disabled) {
+ 
+ var _helpers = require('../utils/helpers');
+ 
+-var _CSSPropertyOperations = require('react-dom/lib/CSSPropertyOperations');
++var CSSPropertyOperations;
++try {
++  CSSPropertyOperations = require('react-dom/lib/CSSPropertyOperations');
++} catch (e) {
++  try {
++    CSSPropertyOperations = require('react-dom').__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED?.CSSPropertyOperations;
++  } catch (e2) {
++    CSSPropertyOperations = {
++      createMarkupForStyles: function(styles, css) {
++        return css || '';
++      }
++    };
++  }
++}
+ 
+ var _CSSPropertyOperations2 = _interopRequireDefault(_CSSPropertyOperations);
+ 

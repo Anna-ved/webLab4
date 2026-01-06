@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', serif;
+}
+
+body {
+    background: linear-gradient(45deg, #25344f, #617891);
+    color: #fff;
+    min-height: 100vh;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(97, 120, 145, 0.11);
+    backdrop-filter: blur(40px);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.header h2 {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.logout-btn {
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    background: rgba(231, 76, 60, 0.8);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 1001;
+    transition: all 0.3s;
+}
+
+.logout-btn:hover {
+    background: #c0392b;
+}
+
+.main-content {
+    margin-top: 120px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+.glass-container {
+    background: rgba(97, 120, 145, 0.11);
+    border-radius: 15px;
+    padding: 25px;
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.users-choice {
+    width: 500px;
+    min-height: 500px;
+}
+
+.graph {
+    width: 450px;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.table-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(97, 120, 145, 0.15);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table th, .table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.table th {
+    background: rgba(151, 125, 255, 0.2);
+    font-weight: 600;
+}
+
+.glass-input, select {
+    width: 100%;
+    height: 50px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 0 15px;
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.glass-button {
+    background: rgba(151, 125, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 15px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.glass-button:hover {
+    background: rgba(151, 125, 255, 0.4);
+    transform: translateY(-3px);
+}
+.svg-graph {
+    cursor: crosshair;
+}
+
+.point {
+    opacity: 0.9;
+    stroke: white;
+    stroke-width: 2;
+}
+
+@media (max-width: 1000px) {
+    .main-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    .users-choice, .graph {
+        width: 90%;
+        max-width: 500px;
+    }
+}
